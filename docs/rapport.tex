@@ -1,0 +1,51 @@
+\documentclass[11pt, a4paper]{report}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{csquotes}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{parskip}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{siunitx}
+\sisetup{locale = FR}
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue!70!black},
+  commentstyle=\color{gray},
+  stringstyle=\color{red!60!black},
+  numbers=left, numberstyle=\tiny, frame=single,
+  breaklines=true, columns=fullflexible
+}
+\usepackage[hidelinks]{hyperref}
+\usepackage[french]{cleveref}
+
+\newcommand{\titre}{Modélisation et simulation haute performance des incendies de forêt}
+\newcommand{\soustitre}{Rapport de projet}
+\newcommand{\auteurs}{Samuel Hocquart, Maxime Vazquez}
+\newcommand{\etablissement}{Master 2 : Calcul Haute Performance et Simulation}
+\hypersetup{pdftitle={\titre}, pdfauthor={\auteurs}}
+
+\begin{document}
+\begin{titlepage}
+  \centering
+  {\large \etablissement\par}
+  \vspace{3cm}
+  {\Huge\bfseries \titre\par}
+  \vspace{0.8cm}
+  {\Large \soustitre\par}
+  \vspace{2.5cm}
+  {\large \auteurs\par}
+\end{titlepage}
+\tableofcontents
+
+\end{document}
