@@ -1,0 +1,102 @@
+\chapter{Modélisation, Analyse mathématiques et numérique}
+\section{Modélisation physique}
+\label{sec:modele}
+
+\subsection{Équations du modèle}
+
+On étudie la propagation d'un feu sur le domaine rectangulaire
+$\Omega = [0, L_x] \times [0, L_y]$. L'état du système est décrit par deux champs :
+la température absolue $T(x,y,t)$, en kelvins, et la fraction de combustible
+disponible $F(x,y,t) \in [0,1]$. Le vent est modélisé par un champ de vitesse
+$\mathbf{v} = (v_x, v_y)$, en $\mathrm{m\,s^{-1}}$.
+
+Le modèle est donné par : 
+\begin{align}
+  \partial_t T + \mathbf{v} \cdot \nabla T
+    &= D \, \Delta T + Q \, k(T) \, F - \beta \, (T - T_a)
+    \label{eq:temperature} \\
+  \partial_t F &= -k(T) \, F
+    \label{eq:combustible}
+\end{align}
+
+Le taux de combustion $k(T)$ suit une loi d'Arrhenius, activée seulement
+au-delà d'une température d'allumage $T_{ign}$ :
+\begin{equation}
+  k(T) =
+  \begin{cases}
+    0 & \text{si } T < T_{ign}, \\
+    A \exp\left(-\Theta / T\right) & \text{si } T \geq T_{ign},
+  \end{cases}
+  \label{eq:arrhenius}
+\end{equation}
+où $\Theta = E_a / R$ est la température d'activation.
+
+\subsection{Interprétation des termes}
+
+Dans l'équation \eqref{eq:temperature} on a :
+\begin{itemize}
+  \item $\mathbf{v} \cdot \nabla T$ : transport de la chaleur par le vent (advection)
+  \item $D \, \Delta T$ : diffusion
+  \item $Q \, k(T) \, F$ : dégagement de chaleur par la combustion
+  \item $-\beta (T - T_a)$ : refroidissement par échange avec le milieu
+        ambiant à la température $T_a$.
+\end{itemize}
+
+\subsection{Paramètres}
+Les paramètres du modèle sont les suivants :
+\begin{table}[htbp]
+  \centering
+  \caption{Paramètres du modèle et valeurs indicatives.}
+  \label{tab:parametres}
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Symbole & Signification & Valeur & Unité \\
+    \midrule
+    $L_x, L_y$ & Dimensions du domaine          & \num{1000}  & $\mathrm{m}$ \\
+    $D$        & Diffusivité thermique effective & \num{10}    & $\mathrm{m^{2}\,s^{-1}}$ \\
+    $Q$        & Élévation de température de combustion & \num{1500} & $\mathrm{K}$ \\
+    $\beta$    & Coefficient de refroidissement  & \num{0.005} & $\mathrm{s^{-1}}$ \\
+    $T_a$      & Température ambiante            & \num{293}   & $\mathrm{K}$ \\
+    $T_{ign}$  & Température d'allumage          & \num{500}   & $\mathrm{K}$ \\
+    $A$        & Facteur cinétique               & \num{10}    & $\mathrm{s^{-1}}$ \\
+    $\Theta$   & Température d'activation        & \num{3000}  & $\mathrm{K}$ \\
+    $\mathbf{v}$ & Vitesse du vent & $(0,0)$ ou $(2,0)$ & $\mathrm{m\,s^{-1}}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Analyse mathématique}
+\subsection{Homogénéité dimensionnelle}
+
+On vérifie que chaque équation du modèle est homogène, en notant $[X]$
+l'unité de $X$.
+
+Dans l'équation \eqref{eq:temperature}, chaque terme s'exprime en
+$\mathrm{K\,s^{-1}}$ :
+\begin{itemize}
+  \item $[\partial_t T] = \mathrm{K} \cdot \mathrm{s^{-1}} = \mathrm{K\,s^{-1}}$ ;
+  \item $[\mathbf{v} \cdot \nabla T] = \mathrm{m\,s^{-1}} \cdot \mathrm{K\,m^{-1}}
+        = \mathrm{K\,s^{-1}}$ ;
+  \item $[D \, \Delta T] = \mathrm{m^{2}\,s^{-1}} \cdot \mathrm{K\,m^{-2}}
+        = \mathrm{K\,s^{-1}}$ ;
+  \item $[Q \, k(T) \, F] = \mathrm{K} \cdot \mathrm{s^{-1}} \cdot 1
+        = \mathrm{K\,s^{-1}}$ ;
+  \item $[\beta \, (T - T_a)] = \mathrm{s^{-1}} \cdot \mathrm{K}
+        = \mathrm{K\,s^{-1}}$.
+\end{itemize}
+
+Dans l'équation \eqref{eq:combustible}, les deux membres s'expriment en
+$\mathrm{s^{-1}}$ :
+\begin{itemize}
+  \item $[\partial_t F] = 1 \cdot \mathrm{s^{-1}} = \mathrm{s^{-1}}$ ;
+  \item $[k(T) \, F] = \mathrm{s^{-1}} \cdot 1 = \mathrm{s^{-1}}$.
+\end{itemize}
+
+Le modèle est donc dimensionnellement homogène.
+
+\subsection{Étude des états stationnaires}
+En l'absence de diffusion et d'advection le modèle devient : 
+\begin{equation}
+  \partial_t T  = Q \, k(T) \, F - \beta \, (T - T_a)
+    \label{eq:temperature_simplifiee} \\
+\end{equation}

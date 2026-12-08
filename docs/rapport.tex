@@ -18,6 +18,8 @@
 \sisetup{locale = FR}
 \usepackage{listings}
 \usepackage{xcolor}
+\usepackage{enumitem}
+\frenchsetup{ItemLabels=$\bullet$}
 \lstset{
   basicstyle=\ttfamily\small,
   keywordstyle=\color{blue!70!black},
@@ -31,7 +33,7 @@
 
 \newcommand{\titre}{Modélisation et simulation haute performance des incendies de forêt}
 \newcommand{\soustitre}{Rapport de projet}
-\newcommand{\auteurs}{Samuel Hocquart, Maxime Vazquez}
+\newcommand{\auteurs}{Samuel Hocquart et Maxime Vazquez}
 \newcommand{\etablissement}{Master 2 : Calcul Haute Performance et Simulation}
 \hypersetup{pdftitle={\titre}, pdfauthor={\auteurs}}
 
@@ -47,5 +49,6 @@
   {\large \auteurs\par}
 \end{titlepage}
 \tableofcontents
+\input{chapitres/chap1}
 
 \end{document}
