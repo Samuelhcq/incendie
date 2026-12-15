@@ -72,3 +72,5 @@ docs/**
 !docs/**/
 !docs/**/*.tex
 !docs/**/*.pdf
+
+data/*.csv

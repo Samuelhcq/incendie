@@ -50,15 +50,15 @@ Les paramètres du modèle sont les suivants :
   \label{tab:parametres}
   \begin{tabular}{@{}llll@{}}
     \toprule
-    Symbole & Signification & Valeur & Unité \\
+    Paramètres & Signification & Valeur indicatives & Unité \\
     \midrule
     $L_x, L_y$ & Dimensions du domaine          & \num{1000}  & $\mathrm{m}$ \\
-    $D$        & Diffusivité thermique effective & \num{10}    & $\mathrm{m^{2}\,s^{-1}}$ \\
+    $D$        & Diffusion thermique & \num{10}    & $\mathrm{m^{2}\,s^{-1}}$ \\
     $Q$        & Élévation de température de combustion & \num{1500} & $\mathrm{K}$ \\
     $\beta$    & Coefficient de refroidissement  & \num{0.005} & $\mathrm{s^{-1}}$ \\
     $T_a$      & Température ambiante            & \num{293}   & $\mathrm{K}$ \\
     $T_{ign}$  & Température d'allumage          & \num{500}   & $\mathrm{K}$ \\
-    $A$        & Facteur cinétique               & \num{10}    & $\mathrm{s^{-1}}$ \\
+    $A$        &                & \num{10}    & $\mathrm{s^{-1}}$ \\
     $\Theta$   & Température d'activation        & \num{3000}  & $\mathrm{K}$ \\
     $\mathbf{v}$ & Vitesse du vent & $(0,0)$ ou $(2,0)$ & $\mathrm{m\,s^{-1}}$ \\
     \bottomrule
@@ -100,3 +100,61 @@ En l'absence de diffusion et d'advection le modèle devient :
   \partial_t T  = Q \, k(T) \, F - \beta \, (T - T_a)
     \label{eq:temperature_simplifiee} \\
 \end{equation}
+
+Pour déterminer les états stationnaires, on résout le système suivant :
+\[
+\begin{aligned}
+&\begin{cases}
+  \partial_t T = 0 \\
+  \partial_t F = 0
+\end{cases}
+\\[6pt]
+\iff\ &
+\begin{cases}
+  Q\,k(T)\,F - \beta\,(T - T_a) = 0 \\
+  k(T)\,F = 0
+\end{cases}
+\\[6pt]
+\iff\ &
+\begin{cases}
+  \beta\,(T - T_a) = 0 \\
+  k(T)\,F = 0
+\end{cases}
+\\[6pt]
+\iff\ &
+\begin{cases}
+  T = T_a \\
+  k(T_a)\,F = 0
+\end{cases}
+\qquad \text{car } \beta > 0
+\\[6pt]
+\iff\ &
+\begin{cases}
+  T = T_a \\
+  F \in [0,1]
+\end{cases}
+\qquad \text{car } k(T_a) = 0 \text{ puisque } T_a < T_{\mathrm{ign}}
+\end{aligned}
+\]
+\subsection{Décroissance du combustible}
+
+Par définition, la fraction de combustible vérifie $F \geq 0$, et
+$k(T) \geq 0$ pour tout $T$. On a donc
+\[
+\partial_t F = -k(T)\,F \leq 0,
+\]
+ce qui montre que $F$ est décroissante en temps.
+
+\subsection{Maillage}
+Le domaine $\Omega = [0,L_x]\times[0,L_y]$ est découpé en
+$N_x \times N_y$ cellules de taille $\Delta x = L_x/N_x$,
+$\Delta y = L_y/N_y$, de centres
+\[
+x_i = \left(i+\tfrac12\right)\Delta x, \quad
+y_j = \left(j+\tfrac12\right)\Delta y, \qquad
+0 \leq i < N_x,\ 0 \leq j < N_y .
+\]
+On note $T^n_{i,j} \approx T(x_i,y_j,t^n)$ et
+$F^n_{i,j} \approx F(x_i,y_j,t^n)$, avec $t^n = n\,\Delta t$.
+
+\subsection{Discrétisation spatiale}
